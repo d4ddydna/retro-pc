@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.computer-wrapper {
+  position: relative;
+  width: fit-content;
+}
+
+.computer-img {
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+
+/* UI */
+.boot-btn {
+  background: black;
+  color: #00ff99;
+  border: 1px solid #00ff99;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.folders {
+  display: flex;
+  gap: 10px;
+}
+
+.folder {
+  background: #cfcfcf;
+  color: black;
+  padding: 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.folder:hover {
+  transform: scale(1.1);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: rgb(0, 0, 0);
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(0, 255, 120, 0.75) 0%,
+      rgba(0, 220, 100, 0.55) 30%,
+      rgba(0, 160, 80, 0.35) 55%,
+      rgba(0, 90, 45, 0.18) 70%,
+      rgba(0, 0, 0, 1) 92%
+    );
+
+  animation: glowPulse 8s ease-in-out infinite;
+}
+@font-face {
+  font-family: 'Retropix';
+  src: url('/Retropix.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: Retropix, monospace;
+}

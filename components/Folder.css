@@ -1,0 +1,185 @@
+:root {
+  --folder-color: #FDE84C;
+  --folder-back-color: #E5D042;
+  --folder-tab-color: #FDE84C;
+  --paper-1: #ffffff;
+  --paper-2: #ffffff;
+  --paper-3: #ffffff;
+}
+
+.folder {
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+  background: transparent !important;
+  position: relative;
+}
+
+.folder:not(.folder--click):hover {
+  transform: translateY(0);
+}
+
+.folder:not(.folder--click):hover .paper {
+  transform: translate(-50%, -50%);
+}
+
+.folder:not(.folder--click):hover .folder__front {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder:not(.folder--click):hover .folder__back::before {
+  opacity: 1;
+}
+
+.folder.open {
+  transform: translateY(-8px);
+}
+
+.folder.open .paper:nth-child(1) {
+  transform: translate(-120%, -70%) rotateZ(-15deg);
+}
+
+.folder.open .paper:nth-child(1):hover {
+  transform: translate(-120%, -70%) rotateZ(-15deg) scale(1.1);
+}
+
+.folder.open .paper:nth-child(2) {
+  transform: translate(10%, -70%) rotateZ(15deg);
+  height: 80%;
+}
+
+.folder.open .paper:nth-child(2):hover {
+  transform: translate(10%, -70%) rotateZ(15deg) scale(1.1);
+}
+
+.folder.open .paper:nth-child(3) {
+  transform: translate(-50%, -100%) rotateZ(5deg);
+  height: 80%;
+}
+
+.folder.open .paper:nth-child(3):hover {
+  transform: translate(-50%, -100%) rotateZ(5deg) scale(1.1);
+}
+
+.folder.open .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder.open .right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder__back {
+  position: relative;
+  width: 120px;
+  height: 80px;
+  background: var(--folder-back-color);
+  border-radius: 0px 6px 6px 6px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border-top: none;
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 100%;
+  left: 0;
+  content: '';
+  width: 35px;
+  height: 8px;
+  background: var(--folder-tab-color);
+  border-radius: 4px 4px 0 0;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  border-bottom: none;
+}
+
+.folder__back::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+  border-radius: 0px 6px 6px 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.paper {
+  position: absolute;
+  z-index: 1;
+  bottom: 10%;
+  left: 52%;
+  transform: translate(-50%, 0);
+  width: 90%;
+  height: 70%;
+  background: var(--paper-1);
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: none;
+}
+
+.paper:nth-child(1) {
+  background: var(--paper-1);
+  width: 90%;
+  height: 70%;
+  z-index: 1;
+}
+
+.paper:nth-child(2) {
+  background: var(--paper-2);
+  width: 65%;
+  height: 65%;
+  z-index: 0;
+}
+
+.paper:nth-child(3) {
+  background: var(--paper-3);
+  width: 60%;
+  height: 60%;
+  z-index: -1;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 4px 6px 6px 6px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  transform-origin: bottom;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.folder__front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, transparent 30%, rgba(0, 0, 0, 0.05) 100%);
+  border-radius: 4px 6px 6px 6px;
+  pointer-events: none;
+}
+.folder-label {
+  font-family: 'Retropix', monospace;
+  font-size: 1.8vh;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.05em; 
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000,
+    -2px 0 0 #000,
+    2px 0 0 #000,
+    0 -2px 0 #000,
+    0 2px 0 #000; 
+}

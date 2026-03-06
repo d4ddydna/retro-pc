@@ -1,0 +1,78 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.eye {
+  position: relative;
+  width: 9%; 
+  height: 15%;
+ /* background: #050a07;
+  border: 2px solid #00ff66;
+  border-radius: 12px;*/
+  overflow: hidden;
+   left: 1.5%;
+  top: -8%;
+}
+
+.ball {
+  position: absolute;
+  width: 30%;
+  height: 60%;
+
+   display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 2px;
+
+  padding: 4px;
+
+  border-radius: 4px;
+  overflow: hidden;
+  background: #2fee65;
+
+  box-shadow: 0 0 6px #00ff7899;
+
+  transform: translate(
+    calc(var(--look-x) * 0.8),
+    calc(var(--look-y) * 0.8)
+  );
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #020604; /* dark robot screen */
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.12s linear;
+  z-index: 10;
+  pointer-events: none;
+}
+.blink .eye {
+  animation: blink 120ms linear;
+}
+
+@keyframes blink {
+  0% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
